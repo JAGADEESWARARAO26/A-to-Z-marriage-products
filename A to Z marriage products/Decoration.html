@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSR Wedding Decorations - Indian Wedding & Event Decor Specialists</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e25822; /* Indian orange */
+            --secondary: #8b4513; /* Rustic brown */
+            --accent: #f8f1e5; /* Cream */
+            --gold: #d4af37;
+            --red: #b22222;
+            --dark: #333333;
+            --light: #ffffff;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background-color: var(--accent);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Animated Header */
+        .jsr-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1587&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--light);
+            padding: 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .jsr-title {
+            position: relative;
+            z-index: 2;
+        }
+
+        .jsr-header h1 {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(45deg, var(--gold), var(--red), var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .jsr-header p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin-bottom: 30px;
+        }
+
+        .scrolling-text {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            color: var(--gold);
+            font-size: 1.2rem;
+            white-space: nowrap;
+            animation: scrollText 20s linear infinite;
+        }
+
+        @keyframes scrollText {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.6;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: var(--light);
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn:hover {
+            background-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover:before {
+            left: 100%;
+        }
+
+        /* Search Bar */
+        .search-section {
+            background-color: var(--light);
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .search-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            padding-right: 50px;
+            border: 2px solid var(--primary);
+            border-radius: 30px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(226, 88, 34, 0.5);
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background-color: var(--primary);
+            color: var(--light);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-bar button:hover {
+            background-color: var(--gold);
+            transform: rotate(360deg);
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .category-tab {
+            padding: 8px 20px;
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--dark);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .category-tab.active, .category-tab:hover {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+
+        /* Decoration Categories */
+        .decoration-categories {
+            padding: 60px 0;
+        }
+
+        .category-section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 250px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            color: var(--light);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Carousel for each category */
+        .category-carousel {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .carousel-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            gap: 20px;
+            padding: 20px 0;
+            scrollbar-width: none; /* Firefox */
+        }
+
+        .carousel-container::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+
+        .carousel-slide {
+            scroll-snap-align: start;
+            flex: 0 0 calc(33.333% - 14px);
+            display: flex;
+            gap: 20px;
+        }
+
+        .carousel-slide .gallery-item {
+            flex: 1;
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ccc;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .carousel-dot.active {
+            background-color: var(--primary);
+            transform: scale(1.2);
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 10;
+            transition: var(--transition);
+        }
+
+        .carousel-arrow:hover {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+
+        .carousel-arrow.left {
+            left: -20px;
+        }
+
+        .carousel-arrow.right {
+            right: -20px;
+        }
+
+        /* Social Media Section */
+        .social-section {
+            padding: 60px 0;
+            background-color: var(--light);
+            text-align: center;
+        }
+
+        .social-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .social-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--gold);
+            transform: translateY(-5px) rotate(10deg);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .qr-code {
+            background-color: var(--light);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qr-code img {
+            width: 150px;
+            height: 150px;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+        }
+
+        .qr-code p {
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 60px 0;
+            background-color: var(--accent);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 60px 0;
+            background-color: var(--light);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-top: 3px;
+        }
+
+        .contact-text h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--secondary);
+        }
+
+        .contact-form {
+            background-color: var(--accent);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 5px rgba(226, 88, 34, 0.3);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Special Footer */
+        .special-footer {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--light);
+            padding: 60px 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--gold);
+        }
+
+        .footer-col p {
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+            list-style: none;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255, 255, 255, 0.9);
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--gold);
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="rgba(255,255,255,0.05)" d="M30,10L50,30L70,10L90,30L70,50L90,70L70,90L50,70L30,90L10,70L30,50L10,30L30,10Z"/></svg>');
+            background-size: 200px;
+            opacity: 0.3;
+            animation: patternMove 100s linear infinite;
+        }
+
+        @keyframes patternMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 1000px 1000px; }
+        }
+
+        .footer-flower {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.2;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90vh;
+            position: relative;
+        }
+
+        .modal-img {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            background-color: var(--primary);
+            color: var(--light);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .modal-close:hover {
+            background-color: var(--gold);
+            transform: rotate(90deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .carousel-slide {
+                flex: 0 0 calc(50% - 10px);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .jsr-header h1 {
+                font-size: 4rem;
+            }
+
+            .carousel-arrow {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .jsr-header h1 {
+                font-size: 3rem;
+            }
+
+            .jsr-header p {
+                font-size: 1.2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .carousel-slide {
+                flex: 0 0 100%;
+            }
+
+            .social-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .modal-close {
+                top: -50px;
+                right: 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .jsr-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .btn {
+                padding: 10px 20px;
+            }
+
+            .search-container {
+                flex-direction: column;
+            }
+
+            .search-bar {
+                width: 100%;
+            }
+
+            .category-tabs {
+                width: 100%;
+                overflow-x: auto;
+                justify-content: flex-start;
+                padding-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Header -->
+    <header class="jsr-header">
+        <div class="floating-elements">
+            <div class="floating-element" style="width: 100px; height: 100px; background-image: url('https://cdn-icons-png.flaticon.com/512/2583/2583344.png'); top: 10%; left: 5%; animation-delay: 0s;"></div>
+            <div class="floating-element" style="width: 80px; height: 80px; background-image: url('https://cdn-icons-png.flaticon.com/512/2583/2583439.png'); top: 70%; left: 80%; animation-delay: 2s;"></div>
+            <div class="floating-element" style="width: 120px; height: 120px; background-image: url('https://cdn-icons-png.flaticon.com/512/2583/2583469.png'); top: 30%; left: 70%; animation-delay: 4s;"></div>
+            <div class="floating-element" style="width: 90px; height: 90px; background-image: url('https://cdn-icons-png.flaticon.com/512/2583/2583344.png'); top: 80%; left: 15%; animation-delay: 6s;"></div>
+        </div>
+        
+        <div class="jsr-title">
+            <h1>JSR WEDDING DECORATION</h1>
+            <p>Transforming your dreams into reality with exquisite Indian wedding and event decorations</p>
+            <a href="#categories" class="btn">Explore Our Work</a>
+        </div>
+        
+        <div class="scrolling-text">
+            ✨ Premium Wedding Decorations ✨ Luxury Mandap Designs ✨ Grand Entrance Decor ✨ Floral Arrangements ✨ Theme Based Decor ✨ Candid Photography Backdrops ✨
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search for decorations, themes, items...">
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="category-tabs">
+                    <div class="category-tab active" data-category="all">All</div>
+                    <div class="category-tab" data-category="wedding">Wedding</div>
+                    <div class="category-tab" data-category="birthday">Birthday</div>
+                    <div class="category-tab" data-category="haldi">Haldi</div>
+                    <div class="category-tab" data-category="reception">Reception</div>
+                    <div class="category-tab" data-category="engagement">Engagement</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Decoration Categories -->
+    <section class="decoration-categories" id="categories">
+        <div class="container">
+            <!-- Wedding Decorations -->
+            <div class="category-section">
+                <div class="section-title">
+                    <h2>Wedding Decorations</h2>
+                    <p>Exquisite designs for your special day</p>
+                </div>
+                
+                <div class="category-carousel">
+                    <div class="carousel-container" id="weddingCarousel">
+                        <!-- Slide 1 -->
+                        <div class="carousel-slide">
+                            <div class="gallery-item" onclick="openModal('decaration 2.jpg')">
+                                <img src="decoration 2.jpg" alt="Wedding Mandap" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Royal Mandap</h3>
+                                    <p>Gold and red theme with floral accents</p>
+                                </div>
+                            </div>
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                                <img src="decaration 3.jpeg" alt="Wedding Stage" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Grand Stage</h3>
+                                    <p>Floral backdrop with crystal drapes</p>
+                                </div>
+                            </div>
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                                <img src="decaration 4.jpeg" alt="Wedding Entrance" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Royal Entrance</h3>
+                                    <p>Flower arch with drapes</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Slide 2 -->
+                        <div class="carousel-slide">
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                                <img src="decaration 1.jpg" alt="Wedding Table" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Dining Setup</h3>
+                                    <p>Elegant table settings</p>
+                                </div>
+                            </div>
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80')">
+                                <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80" alt="Wedding Lounge" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>VIP Lounge</h3>
+                                    <p>Bridal seating area</p>
+                                </div>
+                            </div>
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                                <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Wedding Ceiling" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Ceiling Decor</h3>
+                                    <p>Hanging floral installation</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-nav">
+                        <div class="carousel-dot active" data-slide="0"></div>
+                        <div class="carousel-dot" data-slide="1"></div>
+                        <div class="carousel-dot" data-slide="2"></div>
+                        <div class="carousel-dot" data-slide="3"></div>
+                    </div>
+                </div>
+                
+                <div class="gallery-container">
+                    <!-- Additional wedding decoration items -->
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                        <img src="decaration 1.jpg" alt="Wedding Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Floral Mandap</h3>
+                            <p>White and green theme</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                        <img src="decoration 2.jpg" alt="Wedding Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Royal Mandap</h3>
+                            <p>Gold and red theme</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                        <img src="decaration 3.jpeg" alt="Wedding Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Modern Mandap</h3>
+                            <p>Geometric design</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80')">
+                        <img src="decaration 4.jpeg" alt="Wedding Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Bohemian Theme</h3>
+                            <p>Colorful drapes</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                        <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Wedding Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Vintage Theme</h3>
+                            <p>Antique elements</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Wedding Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Garden Theme</h3>
+                            <p>Natural flowers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Birthday Decorations -->
+            <div class="category-section">
+                <div class="section-title">
+                    <h2>Birthday Decorations</h2>
+                    <p>Make celebrations memorable with our themes</p>
+                </div>
+                
+                <div class="category-carousel">
+                    <div class="carousel-container" id="birthdayCarousel">
+                        <!-- Slide 1 -->
+                        <div class="carousel-slide">
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                                <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Birthday Decor" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Kids Birthday</h3>
+                                    <p>Cartoon theme setup</p>
+                                </div>
+                            </div>
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Birthday Decor" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Sweet 16</h3>
+                                    <p>Pink and gold theme</p>
+                                </div>
+                            </div>
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                                <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Birthday Decor" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Adult Party</h3>
+                                    <p>Elegant black and white</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Slide 2 -->
+                        <div class="carousel-slide">
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80')">
+                                <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80" alt="Birthday Decor" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Balloon Arch</h3>
+                                    <p>Colorful entrance</p>
+                                </div>
+                            </div>
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                                <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Birthday Decor" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Photo Booth</h3>
+                                    <p>Custom backdrop</p>
+                                </div>
+                            </div>
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Birthday Decor" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Cake Table</h3>
+                                    <p>Elegant display</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-nav">
+                        <div class="carousel-dot active" data-slide="0"></div>
+                        <div class="carousel-dot" data-slide="1"></div>
+                        <div class="carousel-dot" data-slide="2"></div>
+                    </div>
+                </div>
+                
+                <div class="gallery-container">
+                    <!-- Additional birthday decoration items -->
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                        <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Birthday Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Princess Theme</h3>
+                            <p>Pink and purple</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80')">
+                        <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80" alt="Birthday Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Superhero Theme</h3>
+                            <p>Comic style</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                        <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Birthday Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Dinosaur Theme</h3>
+                            <p>Jungle adventure</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Birthday Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Unicorn Theme</h3>
+                            <p>Rainbow colors</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                        <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Birthday Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Sports Theme</h3>
+                            <p>Favorite team colors</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80')">
+                        <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80" alt="Birthday Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Milestone Birthday</h3>
+                            <p>Elegant gold theme</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Haldi Decorations -->
+            <div class="category-section">
+                <div class="section-title">
+                    <h2>Haldi Ceremony Decorations</h2>
+                    <p>Bright and cheerful setups for your haldi function</p>
+                </div>
+                
+                <div class="category-carousel">
+                    <div class="carousel-container" id="haldiCarousel">
+                        <!-- Slide 1 -->
+                        <div class="carousel-slide">
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                                <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Haldi Decor" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Traditional Haldi</h3>
+                                    <p>Yellow floral theme</p>
+                                </div>
+                            </div>
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Haldi Decor" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Floral Backdrop</h3>
+                                    <p>Marigold and roses</p>
+                                </div>
+                            </div>
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                                <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Haldi Decor" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Modern Haldi</h3>
+                                    <p>Pastel colors</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Slide 2 -->
+                        <div class="carousel-slide">
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80')">
+                                <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80" alt="Haldi Decor" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Haldi Seating</h3>
+                                    <p>Colorful cushions</p>
+                                </div>
+                            </div>
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                                <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Haldi Decor" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Haldi Entrance</h3>
+                                    <p>Floral toran</p>
+                                </div>
+                            </div>
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Haldi Decor" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Haldi Props</h3>
+                                    <p>Custom signs</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-nav">
+                        <div class="carousel-dot active" data-slide="0"></div>
+                        <div class="carousel-dot" data-slide="1"></div>
+                        <div class="carousel-dot" data-slide="2"></div>
+                    </div>
+                </div>
+                
+                <div class="gallery-container">
+                    <!-- Additional haldi decoration items -->
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                        <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Haldi Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Yellow Theme</h3>
+                            <p>Marigold flowers</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80')">
+                        <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80" alt="Haldi Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Floral Chandelier</h3>
+                            <p>Hanging installation</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                        <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Haldi Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Rustic Haldi</h3>
+                            <p>Wooden elements</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Haldi Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Boho Haldi</h3>
+                            <p>Macrame details</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                        <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Haldi Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Poolside Haldi</h3>
+                            <p>Water elements</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80')">
+                        <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80" alt="Haldi Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Garden Haldi</h3>
+                            <p>Outdoor setup</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Other Decorations -->
+            <div class="category-section">
+                <div class="section-title">
+                    <h2>Other Decorations</h2>
+                    <p>For all your special occasions</p>
+                </div>
+                
+                <div class="category-carousel">
+                    <div class="carousel-container" id="otherCarousel">
+                        <!-- Slide 1 -->
+                        <div class="carousel-slide">
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                                <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Other Decor" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Anniversary</h3>
+                                    <p>Romantic setup</p>
+                                </div>
+                            </div>
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Other Decor" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Baby Shower</h3>
+                                    <p>Pastel theme</p>
+                                </div>
+                            </div>
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                                <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Other Decor" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Engagement</h3>
+                                    <p>Elegant decor</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Slide 2 -->
+                        <div class="carousel-slide">
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80')">
+                                <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80" alt="Other Decor" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Reception</h3>
+                                    <p>Grand setup</p>
+                                </div>
+                            </div>
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                                <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Other Decor" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>Corporate Event</h3>
+                                    <p>Professional decor</p>
+                                </div>
+                            </div>
+                            <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Other Decor" class="gallery-img">
+                                <div class="gallery-overlay">
+                                    <h3>House Warming</h3>
+                                    <p>Traditional decor</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-nav">
+                        <div class="carousel-dot active" data-slide="0"></div>
+                        <div class="carousel-dot" data-slide="1"></div>
+                        <div class="carousel-dot" data-slide="2"></div>
+                    </div>
+                </div>
+                
+                <div class="gallery-container">
+                    <!-- Additional other decoration items -->
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                        <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Other Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Mehndi Decor</h3>
+                            <p>Colorful setup</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80')">
+                        <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80" alt="Other Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Sangeet Night</h3>
+                            <p>Bollywood theme</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                        <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Other Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Graduation Party</h3>
+                            <p>School colors</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Other Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Retirement Party</h3>
+                            <p>Elegant setup</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')">
+                        <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Other Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Festival Decor</h3>
+                            <p>Traditional setup</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80')">
+                        <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80" alt="Other Decor" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3>Product Launch</h3>
+                            <p>Branded decor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section class="social-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Connect With Us</h2>
+                <p>Follow us for daily inspiration and updates</p>
+            </div>
+            
+            <div class="social-container">
+                <div class="social-links">
+                    <h3 class="social-title">Our Social Media</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/jagadeesh._.26._._/"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="qr-code">
+                    <h3 class="social-title">Scan to Follow</h3>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.instagram.com/jsrweddingdecor" alt="Instagram QR Code">
+                    <p>Instagram: @jsrweddingdecor</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Comprehensive decoration solutions for all your needs</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-archway"></i>
+                    </div>
+                    <h3>Mandap Decorations</h3>
+                    <p>Exquisite mandap designs ranging from traditional to contemporary styles with premium quality materials.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <h3>Stage Decorations</h3>
+                    <p>Grand stage setups with floral arrangements, backdrops, and lighting to create a stunning focal point.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-door-open"></i>
+                    </div>
+                    <h3>Entrance Decor</h3>
+                    <p>Impressive entrance designs including floral arches, torans, and thematic elements to welcome your guests.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Dining Decor</h3>
+                    <p>Elegant table settings, centerpieces, and buffet decorations to enhance your dining experience.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Lighting Solutions</h3>
+                    <p>Custom lighting designs including chandeliers, fairy lights, and spot lighting to create the perfect ambiance.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Theme Planning</h3>
+                    <p>Complete theme development and execution to match your vision and personality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch for bookings and inquiries</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h3>Address</h3>
+                            <p>123 Wedding Street, Decor City, 560001</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h3>Phone</h3>
+                            <p>+91 6281167473</p>
+                            <p>+91 6281167473</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h3>Email</h3>
+                            <p>info@jsrdecorations.com</p>
+                            <p>bookings@jsrdecorations.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h3>Working Hours</h3>
+                            <p>Monday - Saturday: 9:00 AM - 8:00 PM</p>
+                            <p>Sunday: 10:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Send us a message</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" placeholder="Enter your name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="event">Event Type</label>
+                            <input type="text" id="event" placeholder="Wedding, Birthday, etc." required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" placeholder="Tell us about your event and decoration requirements" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Footer -->
+    <footer class="special-footer">
+        <div class="footer-pattern"></div>
+        <div class="footer-flower" style="background-image: url('https://cdn-icons-png.flaticon.com/512/2583/2583344.png'); top: 10%; left: 5%; animation-delay: 0s;"></div>
+        <div class="footer-flower" style="background-image: url('https://cdn-icons-png.flaticon.com/512/2583/2583439.png'); top: 70%; left: 80%; animation-delay: 2s;"></div>
+        <div class="footer-flower" style="background-image: url('https://cdn-icons-png.flaticon.com/512/2583/2583469.png'); top: 30%; left: 70%; animation-delay: 4s;"></div>
+        
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>JSR Wedding Decorations</h3>
+                    <p>Creating magical moments through exquisite decorations since 2010. We specialize in Indian wedding and event decorations with a perfect blend of tradition and modernity.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#categories">Our Work</a></li>
+                        <li><a href="#">Wedding Decor</a></li>
+                        <li><a href="#">Birthday Decor</a></li>
+                        <li><a href="#">Haldi Decor</a></li>
+                        <li><a href="#">Other Events</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Full Event Decor</a></li>
+                        <li><a href="#">Mandap Designs</a></li>
+                        <li><a href="#">Stage Decorations</a></li>
+                        <li><a href="#">Lighting Solutions</a></li>
+                        <li><a href="#">Theme Planning</a></li>
+                        <li><a href="#">Rental Items</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for decoration ideas and special offers.</p>
+                    <form>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your email address" required>
+                        </div>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 JSR Wedding Decorations. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: var(--gold);"></i> in India</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Image Modal -->
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <img src="" alt="Decoration Image" class="modal-img" id="modalImage">
+        </div>
+    </div>
+
+    <script>
+        // Floating elements for header
+        function createFloatingElements() {
+            const container = document.querySelector('.floating-elements');
+            const types = ['flower1', 'flower2', 'flower3'];
+            
+            for (let i = 0; i < 8; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                
+                const type = types[Math.floor(Math.random() * types.length)];
+                const size = Math.floor(Math.random() * 60) + 40;
+                const top = Math.random() * 80 + 5;
+                const left = Math.random() * 90 + 5;
+                const delay = Math.random() * 8;
+                const duration = Math.floor(Math.random() * 20) + 10;
+                
+                element.style.width = `${size}px`;
+                element.style.height = `${size}px`;
+                element.style.top = `${top}%`;
+                element.style.left = `${left}%`;
+                element.style.animationDelay = `${delay}s`;
+                element.style.animationDuration = `${duration}s`;
+                
+                if (type === 'flower1') {
+                    element.style.backgroundImage = 'url("https://cdn-icons-png.flaticon.com/512/2583/2583344.png")';
+                } else if (type === 'flower2') {
+                    element.style.backgroundImage = 'url("https://cdn-icons-png.flaticon.com/512/2583/2583439.png")';
+                } else {
+                    element.style.backgroundImage = 'url("https://cdn-icons-png.flaticon.com/512/2583/2583469.png")';
+                }
+                
+                container.appendChild(element);
+            }
+        }
+        
+        // Category tabs filtering
+        const categoryTabs = document.querySelectorAll('.category-tab');
+        
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                categoryTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                const category = tab.getAttribute('data-category');
+                if (category === 'all') {
+                    document.querySelectorAll('.category-section').forEach(section => {
+                        section.style.display = 'block';
+                    });
+                } else {
+                    document.querySelectorAll('.category-section').forEach(section => {
+                        section.style.display = 'none';
+                    });
+                    document.querySelector(`.category-section:nth-child(${getCategoryIndex(category)})`).style.display = 'block';
+                }
+            });
+        });
+        
+        function getCategoryIndex(category) {
+            switch(category) {
+                case 'wedding': return 1;
+                case 'birthday': return 2;
+                case 'haldi': return 3;
+                case 'reception': return 4;
+                case 'engagement': return 5;
+                default: return 1;
+            }
+        }
+        
+        // Carousel functionality
+        function setupCarousels() {
+            const carousels = [
+                { id: 'weddingCarousel', nav: 'weddingCarouselNav' },
+                { id: 'birthdayCarousel', nav: 'birthdayCarouselNav' },
+                { id: 'haldiCarousel', nav: 'haldiCarouselNav' },
+                { id: 'otherCarousel', nav: 'otherCarouselNav' }
+            ];
+            
+            carousels.forEach(carousel => {
+                const container = document.getElementById(carousel.id);
+                const slides = container.querySelectorAll('.carousel-slide');
+                const dots = container.parentElement.querySelectorAll('.carousel-dot');
+                
+                let currentSlide = 0;
+                
+                // Initialize
+                showSlide(currentSlide);
+                
+                // Dot navigation
+                dots.forEach((dot, index) => {
+                    dot.addEventListener('click', () => {
+                        currentSlide = index;
+                        showSlide(currentSlide);
+                    });
+                });
+                
+                function showSlide(index) {
+                    slides.forEach(slide => {
+                        slide.style.transform = `translateX(-${index * 100}%)`;
+                    });
+                    
+                    dots.forEach(dot => dot.classList.remove('active'));
+                    dots[index].classList.add('active');
+                }
+                
+                // Auto slide
+                setInterval(() => {
+                    currentSlide = (currentSlide + 1) % slides.length;
+                    showSlide(currentSlide);
+                }, 5000);
+            });
+        }
+        
+        // Image Modal
+        function openModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            
+            modal.style.display = 'flex';
+            modalImg.src = imageSrc;
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modal when clicking outside the image
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Initialize on load
+        window.addEventListener('load', () => {
+            createFloatingElements();
+            setupCarousels();
+        });
+    </script>
+</body>
+</html>

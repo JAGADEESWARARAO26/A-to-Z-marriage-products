@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Wedding Gifts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fdf9f3 0%, #fcf6ef 100%);
+            color: #5a3e2b;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(120deg, rgba(212, 175, 55, 0.9) 0%, rgba(246, 230, 180, 0.8) 100%), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%23f6e6b4" x="0" y="0" width="100" height="100"/><path fill="%23d4af37" d="M50 0 L100 50 L50 100 L0 50 Z"/></svg>');
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            animation: headerSlide 1.5s ease-out;
+        }
+        
+        @keyframes headerSlide {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><path fill="%23ffffff" opacity="0.2" d="M20,0 L40,0 L60,20 L60,40 L40,60 L20,60 L0,40 L0,20 Z"/></svg>');
+            background-size: 100px;
+            opacity: 0.1;
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: #5a3e2b;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #d4af37, #f6e6b4, #d4af37);
+            border-radius: 3px;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: #74512d;
+            max-width: 800px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+        
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            animation: fadeIn 1s 0.5s both;
+        }
+        
+        .search-box {
+            display: flex;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 15px 25px;
+            border: none;
+            background: white;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .search-btn {
+            padding: 15px 25px;
+            background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .search-btn:hover {
+            background: linear-gradient(135deg, #b8941f 0%, #a3801b 100%);
+        }
+        
+        .filter-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            animation: fadeIn 1s 0.7s both;
+        }
+        
+        .filter-btn {
+            padding: 12px 25px;
+            background: white;
+            color: #5a3e2b;
+            border: 2px solid #d4af37;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .filter-btn:hover {
+            background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+            color: white;
+        }
+        
+        .gift-counter {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.3rem;
+            color: #5a3e2b;
+            font-weight: 600;
+            animation: fadeIn 1s 0.9s both;
+        }
+        
+        .counter-number {
+            display: inline-block;
+            padding: 5px 15px;
+            background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+            color: white;
+            border-radius: 20px;
+            min-width: 40px;
+        }
+        
+        .gift-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .gift-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s;
+            animation: fadeInUp 1s 1s both;
+            position: relative;
+            opacity: 0;
+        }
+        
+        .gift-card:nth-child(1) { animation-delay: 0.1s; }
+        .gift-card:nth-child(2) { animation-delay: 0.2s; }
+        .gift-card:nth-child(3) { animation-delay: 0.3s; }
+        .gift-card:nth-child(4) { animation-delay: 0.4s; }
+        .gift-card:nth-child(5) { animation-delay: 0.5s; }
+        .gift-card:nth-child(6) { animation-delay: 0.6s; }
+        .gift-card:nth-child(7) { animation-delay: 0.7s; }
+        .gift-card:nth-child(8) { animation-delay: 0.8s; }
+        
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .gift-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .gift-img {
+            height: 200px;
+            background: linear-gradient(120deg, #f6e6b4 0%, #d4af37 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gift-img::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><path fill="%23ffffff" opacity="0.2" d="M20,0 L40,0 L40,20 L40,40 L20,40 L0,40 L0,20 L0,0 Z"/></svg>');
+            background-size: 60px;
+        }
+        
+        .gift-details {
+            padding: 25px;
+            position: relative;
+        }
+        
+        .gift-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: #5a3e2b;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .gift-name::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, #d4af37, transparent);
+        }
+        
+        .gift-price {
+            color: #d4af37;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .gift-category {
+            display: inline-block;
+            background: linear-gradient(135deg, #f0e6d2 0%, #e6d6b5 100%);
+            color: #8b6913;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .gift-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #f0e6d2;
+        }
+        
+        .wishlist-btn {
+            background: none;
+            border: none;
+            color: #d4af37;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .wishlist-btn:hover {
+            color: #b8941f;
+            transform: scale(1.2);
+        }
+        
+        .add-to-cart {
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .add-to-cart:hover {
+            background: linear-gradient(135deg, #b8941f 0%, #a3801b 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #5a3e2b 0%, #3e2a1d 100%);
+            color: #f6e6b4;
+            border-radius: 15px;
+            margin-top: 50px;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #d4af37;
+            opacity: 0.7;
+            border-radius: 50%;
+        }
+        
+        @media (max-width: 992px) {
+            .gift-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .gift-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .filter-controls {
+                gap: 10px;
+            }
+            
+            .filter-btn {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .gift-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .filter-btn {
+                width: 80%;
+                justify-content: center;
+            }
+            
+            header {
+                padding: 30px 15px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="floating">Elegant Wedding Gifts</h1>
+            <p class="subtitle">Discover our exquisite collection of over 50 premium gifts perfect for marriage celebrations</p>
+        </header>
+        
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="Search for gifts...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+        
+        <div class="filter-controls">
+            <button class="filter-btn active" data-filter="all"><i class="fas fa-gift"></i> All Gifts</button>
+            <button class="filter-btn" data-filter="traditional"><i class="fas fa-heart"></i> Traditional</button>
+            <button class="filter-btn" data-filter="modern"><i class="fas fa-star"></i> Modern</button>
+            <button class="filter-btn" data-filter="luxury"><i class="fas fa-gem"></i> Luxury</button>
+            <button class="filter-btn" data-filter="useful"><i class="fas fa-home"></i> Useful</button>
+        </div>
+        
+        <div class="gift-counter">Showing <span class="counter-number" id="count">56</span> Gifts</div>
+        
+        <div class="gift-grid" id="gift-container">
+            <!-- Gift items will be generated by JavaScript -->
+        </div>
+        
+        <footer>
+            <p>© 2023 Luxury Wedding Collection | Perfect Presents for Marriage Functions</p>
+        </footer>
+    </div>
+
+    <script>
+        // Gift data
+        const gifts = [
+            { id: 1, name: "Silver Plated Tray", price: "$45.00", category: "traditional", icon: "🍽️" },
+            { id: 2, name: "Designer Cushion Covers", price: "$35.00", category: "modern", icon: "🛋️" },
+            { id: 3, name: "Embossed Photo Frame", price: "$28.00", category: "modern", icon: "🖼️" },
+            { id: 4, name: "Crystal Vase", price: "$65.00", category: "luxury", icon: "💎" },
+            { id: 5, name: "Bridal Jewelry Set", price: "$120.00", category: "luxury", icon: "📿" },
+            { id: 6, name: "Groom's Watch", price: "$95.00", category: "luxury", icon: "⌚" },
+            { id: 7, name: "Silk Saree", price: "$85.00", category: "traditional", icon: "👘" },
+            { id: 8, name: "Pearl Necklace", price: "$75.00", category: "luxury", icon: "📿" },
+            { id: 9, name: "Luxury Champagne Glasses", price: "$55.00", category: "luxury", icon: "🥂" },
+            { id: 10, name: "Handcrafted Wall Clock", price: "$60.00", category: "useful", icon: "🕰️" },
+            { id: 11, name: "Personalized Wedding Album", price: "$40.00", category: "modern", icon: "📔" },
+            { id: 12, name: "Silver Coaster Set", price: "$25.00", category: "useful", icon: "🍵" },
+            { id: 13, name: "Velvet Throw Blanket", price: "$50.00", category: "useful", icon: "🛏️" },
+            { id: 14, name: "Aromatic Candles Set", price: "$30.00", category: "modern", icon: "🕯️" },
+            { id: 15, name: "Porcelain Dinner Set", price: "$90.00", category: "useful", icon: "🍽️" },
+            { id: 16, name: "Traditional Turmeric Bowl", price: "$35.00", category: "traditional", icon: "🥣" },
+            { id: 17, name: "Customized Chocolate Box", price: "$40.00", category: "modern", icon: "🍫" },
+            { id: 18, name: "Rose Petal Basket", price: "$25.00", category: "modern", icon: "🌹" },
+            { id: 19, name: "Decorative Lanterns", price: "$45.00", category: "modern", icon: "🏮" },
+            { id: 20, name: "Bridal Perfume Set", price: "$65.00", category: "luxury", icon: "🌸" },
+            { id: 21, name: "Gold-Plated Cutlery", price: "$70.00", category: "luxury", icon: "🍴" },
+            { id: 22, name: "Scented Diffuser", price: "$35.00", category: "modern", icon: "🌿" },
+            { id: 23, name: "Embroidered Table Runner", price: "$30.00", category: "traditional", icon: "🍃" },
+            { id: 24, name: "Beaded Clutch Purse", price: "$45.00", category: "luxury", icon: "👛" },
+            { id: 25, name: "Silver Kumkum Box", price: "$40.00", category: "traditional", icon: "🎁" },
+            { id: 26, name: "Meenakari Art Piece", price: "$85.00", category: "traditional", icon: "🖼️" },
+            { id: 27, name: "Handwoven Shawl", price: "$55.00", category: "traditional", icon: "🧣" },
+            { id: 28, name: "Personalized Wine Bottle", price: "$50.00", category: "modern", icon: "🍾" },
+            { id: 29, name: "Ceramic Tea Set", price: "$45.00", category: "useful", icon: "🍵" },
+            { id: 30, name: "Velvet Jewelry Box", price: "$40.00", category: "luxury", icon: "💍" },
+            { id: 31, name: "Traditional Attar Set", price: "$60.00", category: "traditional", icon: "🧴" },
+            { id: 32, name: "Designer Pottery", price: "$70.00", category: "modern", icon: "🏺" },
+            { id: 33, name: "Bridal Makeup Kit", price: "$80.00", category: "luxury", icon: "💄" },
+            { id: 34, name: "Silver Prayer Lamp", price: "$50.00", category: "traditional", icon: "🪔" },
+            { id: 35, name: "Silk Tie Set for Groom", price: "$45.00", category: "luxury", icon: "👔" },
+            { id: 36, name: "Customized Cake Stand", price: "$35.00", category: "useful", icon: "🎂" },
+            { id: 37, name: "Antique Mirror", price: "$65.00", category: "traditional", icon: "🪞" },
+            { id: 38, name: "Luxury Bathrobes", price: "$75.00", category: "luxury", icon: "🛁" },
+            { id: 39, name: "Hand-Painted Coasters", price: "$25.00", category: "modern", icon: "🍶" },
+            { id: 40, name: "Wedding Bell Decor", price: "$30.00", category: "modern", icon: "🔔" },
+            { id: 41, name: "Pearl Earrings", price: "$55.00", category: "luxury", icon: "📿" },
+            { id: 42, name: "Floral Centerpiece", price: "$40.00", category: "modern", icon: "💐" },
+            { id: 43, name: "Silver Anklets", price: "$35.00", category: "traditional", icon: "👣" },
+            { id: 44, name: "Personalized Key Holder", price: "$30.00", category: "useful", icon: "🔑" },
+            { id: 45, name: "Velvet Slippers", price: "$25.00", category: "useful", icon: "👞" },
+            { id: 46, name: "Aryuvedic Gift Hamper", price: "$60.00", category: "traditional", icon: "🧺" },
+            { id: 47, name: "Crystal Jewelry Box", price: "$70.00", category: "luxury", icon: "💎" },
+            { id: 48, name: "Bridal Henna Kit", price: "$35.00", category: "traditional", icon: "🌿" },
+            { id: 49, name: "Silver Bangles", price: "$50.00", category: "traditional", icon: "📿" },
+            { id: 50, name: "Traditional Sweets Box", price: "$40.00", category: "traditional", icon: "🍬" },
+            { id: 51, name: "Decorative Showpiece", price: "$45.00", category: "modern", icon: "🎍" },
+            { id: 52, name: "Silk Handkerchiefs", price: "$20.00", category: "traditional", icon: "🧣" },
+            { id: 53, name: "Customized Wedding Invites", price: "$55.00", category: "modern", icon: "💌" },
+            { id: 54, name: "Gold Coin", price: "$100.00", category: "luxury", icon: "🪙" },
+            { id: 55, name: "Lac Bangles", price: "$30.00", category: "traditional", icon: "📿" },
+            { id: 56, name: "Pashmina Stole", price: "$65.00", category: "luxury", icon: "🧣" }
+        ];
+
+        // Function to render gifts
+        function renderGifts(filter = 'all', searchTerm = '') {
+            const giftContainer = document.getElementById('gift-container');
+            giftContainer.innerHTML = '';
+            
+            let filteredGifts = filter === 'all' 
+                ? gifts 
+                : gifts.filter(gift => gift.category === filter);
+            
+            // Apply search filter
+            if (searchTerm) {
+                filteredGifts = filteredGifts.filter(gift => 
+                    gift.name.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+            }
+            
+            filteredGifts.forEach(gift => {
+                const giftCard = document.createElement('div');
+                giftCard.className = 'gift-card';
+                giftCard.innerHTML = `
+                    <div class="gift-img">${gift.icon}</div>
+                    <div class="gift-details">
+                        <h3 class="gift-name">${gift.name}</h3>
+                        <div class="gift-price"><i class="fas fa-tag"></i> ${gift.price}</div>
+                        <span class="gift-category">${gift.category}</span>
+                        <div class="gift-card-footer">
+                            <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                        </div>
+                    </div>
+                `;
+                giftContainer.appendChild(giftCard);
+            });
+            
+            // Update counter
+            document.getElementById('count').textContent = filteredGifts.length;
+            
+            // Add confetti animation if no results
+            if (filteredGifts.length === 0) {
+                createNoResultsMessage();
+            } else if (filteredGifts.length === gifts.length) {
+                createConfetti();
+            }
+        }
+        
+        // Function to create confetti effect
+        function createConfetti() {
+            const header = document.querySelector('header');
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = ['#d4af37', '#f6e6b4', '#5a3e2b', '#8b6913'][Math.floor(Math.random() * 4)];
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = confetti.style.width;
+                header.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 3000);
+            }
+        }
+        
+        // Function to create no results message
+        function createNoResultsMessage() {
+            const giftContainer = document.getElementById('gift-container');
+            const noResults = document.createElement('div');
+            noResults.style.textAlign = 'center';
+            noResults.style.gridColumn = '1 / -1';
+            noResults.style.padding = '40px';
+            noResults.innerHTML = `
+                <i class="fas fa-search" style="font-size: 3rem; color: #d4af37; margin-bottom: 20px;"></i>
+                <h3 style="color: #5a3e2b; margin-bottom: 10px;">No gifts found</h3>
+                <p style="color: #74512d;">Try adjusting your search or filter criteria</p>
+            `;
+            giftContainer.appendChild(noResults);
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderGifts();
+            
+            // Add event listeners to filter buttons
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Filter gifts
+                    const filter = this.getAttribute('data-filter');
+                    const searchTerm = document.querySelector('.search-input').value;
+                    renderGifts(filter, searchTerm);
+                });
+            });
+            
+            // Add event listener to search input
+            const searchInput = document.querySelector('.search-input');
+            searchInput.addEventListener('input', function() {
+                const filter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+                renderGifts(filter, this.value);
+            });
+            
+            // Add event listener to search button
+            const searchBtn = document.querySelector('.search-btn');
+            searchBtn.addEventListener('click', function() {
+                const filter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+                const searchTerm = document.querySelector('.search-input').value;
+                renderGifts(filter, searchTerm);
+            });
+            
+            // Add event listeners to wishlist buttons
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.wishlist-btn')) {
+                    const btn = e.target.closest('.wishlist-btn');
+                    const icon = btn.querySelector('i');
+                    if (icon.classList.contains('far')) {
+                        icon.classList.replace('far', 'fas');
+                        btn.style.color = '#e74c3c';
+                    } else {
+                        icon.classList.replace('fas', 'far');
+                        btn.style.color = '#d4af37';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegant Dress Collection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fdfcfb 0%, #f5f0f5 100%);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(to right, #f8e7f7, #e2d4f1);
+            padding: 20px 5%;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.7s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #6a3093;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #5a287d;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #c94c9c;
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: #c94c9c;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 5%;
+            background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="none" width="100" height="100"/><path fill="%236a3093" opacity="0.2" d="M30,30 L70,30 L70,70 L30,70 Z"/></svg>');
+            background-size: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(106, 48, 147, 0.1) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #6a3093;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: #5a287d;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, #c94c9c, #6a3093);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(106, 48, 147, 0.3);
+        }
+
+        .categories {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #6a3093;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #c94c9c;
+            margin: 15px auto;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeIn 1s ease;
+            position: relative;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-img {
+            height: 250px;
+            background: linear-gradient(45deg, #e2d4f1, #f8e7f7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: #6a3093;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .category-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .category-card:hover .category-img img {
+            transform: scale(1.1);
+        }
+
+        .category-content {
+            padding: 20px;
+        }
+
+        .category-content h3 {
+            font-size: 1.5rem;
+            color: #6a3093;
+            margin-bottom: 10px;
+        }
+
+        .category-content p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .dress-count {
+            display: inline-block;
+            background: #f0e6f6;
+            color: #6a3093;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .item-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeIn 1s ease;
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .item-img {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .item-card:hover .item-img img {
+            transform: scale(1.1);
+        }
+
+        .item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(106, 48, 147, 0.7));
+            padding: 15px;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .item-card:hover .item-overlay {
+            transform: translateY(0);
+        }
+
+        .item-content {
+            padding: 15px;
+        }
+
+        .item-content h4 {
+            font-size: 1.2rem;
+            color: #6a3093;
+            margin-bottom: 8px;
+        }
+
+        .item-content p {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .item-price {
+            color: #c94c9c;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .testimonials {
+            background: linear-gradient(to right, #f8e7f7, #e2d4f1);
+            padding: 80px 5%;
+            text-align: center;
+            position: relative;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+            position: relative;
+        }
+
+        .testimonial-card p::before,
+        .testimonial-card p::after {
+            content: '"';
+            font-size: 3rem;
+            color: #e2d4f1;
+            position: absolute;
+            line-height: 1;
+        }
+
+        .testimonial-card p::before {
+            top: -15px;
+            left: -10px;
+        }
+
+        .testimonial-card p::after {
+            bottom: -40px;
+            right: -10px;
+        }
+
+        .testimonial-card .customer {
+            font-weight: 700;
+            color: #6a3093;
+        }
+
+        footer {
+            background: #6a3093;
+            color: white;
+            padding: 50px 5% 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: #c94c9c;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #e2d4f1;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: inline-block;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #f8e7f7;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #e2d4f1;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #6a3093;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            transition: background 0.3s, transform 0.3s;
+            z-index: 100;
+        }
+
+        .back-to-top:hover {
+            background: #c94c9c;
+            transform: translateY(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 10px 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Animation classes */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo"><i class="fas fa-rings-wedding"></i> Elegant Dresses</a>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Collection</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Discover Your Perfect Dress</h1>
+            <p>Explore our exquisite collection of wedding, huldi, reception, shoot sarees, and punchess dresses for every special occasion.</p>
+            <a href="#" class="btn">View Collection</a>
+        </div>
+    </section>
+
+    <section class="categories">
+        <h2 class="section-title">Our Dress Categories</h2>
+        <div class="category-grid">
+            <div class="category-card animate-on-scroll">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1519657337289-0776534f1f43?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Marriage Dresses">
+                </div>
+                <div class="category-content">
+                    <h3>Marriage Dresses</h3>
+                    <p>Stunning wedding gowns and bridal wear for your special day.</p>
+                    <span class="dress-count">42 designs</span>
+                </div>
+            </div>
+
+            <div class="category-card animate-on-scroll">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Huldi Dresses">
+                </div>
+                <div class="category-content">
+                    <h3>Huldi Dresses</h3>
+                    <p>Traditional yellow and vibrant dresses for huldi ceremonies.</p>
+                    <span class="dress-count">35 designs</span>
+                </div>
+            </div>
+
+            <div class="category-card animate-on-scroll">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1577023311546-6c5346d6df31?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Reception Dresses">
+                </div>
+                <div class="category-content">
+                    <h3>Reception Dresses</h3>
+                    <p>Elegant and sophisticated dresses for wedding receptions.</p>
+                    <span class="dress-count">38 designs</span>
+                </div>
+            </div>
+
+            <div class="category-card animate-on-scroll">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Shoot Dresses">
+                </div>
+                <div class="category-content">
+                    <h3>Shoot Dresses</h3>
+                    <p>Photoshoot dresses that make you look like a superstar.</p>
+                    <span class="dress-count">27 designs</span>
+                </div>
+            </div>
+
+            <div class="category-card animate-on-scroll">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1585487000157-689f70f7e6da?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Sarees">
+                </div>
+                <div class="category-content">
+                    <h3>Sarees</h3>
+                    <p>Traditional and contemporary sarees for all occasions.</p>
+                    <span class="dress-count">56 designs</span>
+                </div>
+            </div>
+
+            <div class="category-card animate-on-scroll">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1581252584892-2f0de47b6e6a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Punchess">
+                </div>
+                <div class="category-content">
+                    <h3>Punchess</h3>
+                    <p>Modern and traditional punchess designs for elegant looks.</p>
+                    <span class="dress-count">31 designs</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories">
+        <h2 class="section-title">Featured Dresses</h2>
+        <div class="items-grid">
+            <!-- Marriage Dresses -->
+            <div class="item-card animate-on-scroll">
+                <div class="item-img">
+                    <img src="https://images.unsplash.com/photo-1596453583575-78be6e2bb45a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Royal Wedding Gown">
+                    <div class="item-overlay">Elegant embroidery</div>
+                </div>
+                <div class="item-content">
+                    <h4>Royal Wedding Gown</h4>
+                    <p>Ivory gown with crystal detailing</p>
+                    <div class="item-price">$1,299</div>
+                </div>
+            </div>
+
+            <div class="item-card animate-on-scroll">
+                <div class="item-img">
+                    <img src="https://images.unsplash.com/photo-1546804784-896d0dca3805?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Mermaid Silhouette">
+                    <div class="item-overlay">Figure-hugging design</div>
+                </div>
+                <div class="item-content">
+                    <h4>Mermaid Silhouette</h4>
+                    <p>Lace mermaid wedding dress</p>
+                    <div class="item-price">$950</div>
+                </div>
+            </div>
+
+            <!-- Huldi Dresses -->
+            <div class="item-card animate-on-scroll">
+                <div class="item-img">
+                    <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Yellow Silk Lehnga">
+                    <div class="item-overlay">Traditional design</div>
+                </div>
+                <div class="item-content">
+                    <h4>Yellow Silk Lehnga</h4>
+                    <p>Traditional huldi dress with embroidery</p>
+                    <div class="item-price">$450</div>
+                </div>
+            </div>
+
+            <div class="item-card animate-on-scroll">
+                <div class="item-img">
+                    <img src="https://images.unsplash.com/photo-1575311373936-de5d9c02d504?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Floral Huldi Dress">
+                    <div class="item-overlay">Floral patterns</div>
+                </div>
+                <div class="item-content">
+                    <h4>Floral Huldi Dress</h4>
+                    <p>Light fabric with spring floral patterns</p>
+                    <div class="item-price">$380</div>
+                </div>
+            </div>
+
+            <!-- Reception Dresses -->
+            <div class="item-card animate-on-scroll">
+                <div class="item-img">
+                    <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Evening Reception Gown">
+                    <div class="item-overlay">Elegant evening wear</div>
+                </div>
+                <div class="item-content">
+                    <h4>Evening Reception Gown</h4>
+                    <p>Elegant gown for reception events</p>
+                    <div class="item-price">$650</div>
+                </div>
+            </div>
+
+            <div class="item-card animate-on-scroll">
+                <div class="item-img">
+                    <img src="https://images.unsplash.com/photo-1577023311546-6c5346d6df31?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Sparkling Sequin Dress">
+                    <div class="item-overlay">Sequin detailing</div>
+                </div>
+                <div class="item-content">
+                    <h4>Sparkling Sequin Dress</h4>
+                    <p>Eye-catching sequin detailing</p>
+                    <div class="item-price">$580</div>
+                </div>
+            </div>
+
+            <!-- Add more items here to reach 40+ -->
+            <!-- Additional items would be added in the same pattern -->
+
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card animate-on-scroll">
+                <p>"I found my dream wedding dress here. The quality was exceptional and the staff was so helpful!"</p>
+                <span class="customer">- Priya Sharma</span>
+            </div>
+            <div class="testimonial-card animate-on-scroll">
+                <p>"The huldi dress collection is amazing. I got so many compliments on my ceremony day!"</p>
+                <span class="customer">- Neha Patel</span>
+            </div>
+            <div class="testimonial-card animate-on-scroll">
+                <p>"Their saree collection is the best in town. I always find something unique for every event."</p>
+                <span class="customer">- Anita Desai</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Elegant Dresses</h3>
+                <p>Find the perfect dress for every special occasion in your life.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Collection</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Categories</h3>
+                <ul>
+                    <li><a href="#">Marriage Dresses</a></li>
+                    <li><a href="#">Huldi Dresses</a></li>
+                    <li><a href="#">Reception Dresses</a></li>
+                    <li><a href="#">Sarees</a></li>
+                    <li><a href="#">Punchess</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Fashion Street, City</li>
+                    <li><i class="fas fa-phone"></i> +1 234 567 8900</li>
+                    <li><i class="fas fa-envelope"></i> info@elegantdresses.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Elegant Dresses. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+
+    <script>
+        // Animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const scrollElements = document.querySelectorAll('.animate-on-scroll');
+            
+            const elementInView = (el, dividend = 1) => {
+                const elementTop = el.getBoundingClientRect().top;
+                return (
+                    elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
+                );
+            };
+            
+            const elementOutofView = (el) => {
+                const elementTop = el.getBoundingClientRect().top;
+                return (
+                    elementTop > (window.innerHeight || document.documentElement.clientHeight)
+                );
+            };
+            
+            const displayScrollElement = (element) => {
+                element.classList.add('is-visible');
+            };
+            
+            const hideScrollElement = (element) => {
+                element.classList.remove('is-visible');
+            };
+            
+            const handleScrollAnimation = () => {
+                scrollElements.forEach((el) => {
+                    if (elementInView(el, 1.2)) {
+                        displayScrollElement(el);
+                    } else if (elementOutofView(el)) {
+                        hideScrollElement(el);
+                    }
+                });
+            };
+            
+            window.addEventListener('scroll', () => {
+                handleScrollAnimation();
+            });
+            
+            // Initial check
+            handleScrollAnimation();
+            
+            // Back to top button
+            const backToTopButton = document.querySelector('.back-to-top');
+            
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.style.opacity = '1';
+                    backToTopButton.style.visibility = 'visible';
+                } else {
+                    backToTopButton.style.opacity = '0';
+                    backToTopButton.style.visibility = 'hidden';
+                }
+            });
+            
+            backToTopButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Add hover effect to buttons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px)';
+                    this.style.boxShadow = '0 10px 20px rgba(106, 48, 147, 0.3)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
